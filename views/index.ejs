@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz</title>
+  <style>
+    body {
+      font-family: 'Lobster', cursive;
+      background-color: lightblue;
+      cursor: none; /* Hide the default cursor */
+    }
+
+    /* Custom cursor styles */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background-color: orange;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Classes for triggering the animations */
+    .grow {
+      animation: cursor-grow 0.3s forwards;
+    }
+
+    .shrink {
+      animation: cursor-shrink 0.3s forwards;
+    }
+
+    /* Keyframes for the cursor animations */
+    @keyframes cursor-grow {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+    }
+
+    @keyframes cursor-shrink {
+      0% {
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .question {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      margin-bottom: 40px;
+    }
+
+    .option {
+      margin-bottom: 10px;
+    }
+
+    .submit-btn {
+      font-size: 24px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #3e8e41;
+    }
+
+    /* Add fade-in animation */
+    .question,
+    .options {
+      animation: fadeIn 1s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lobster">
+</head>
+
+<body>
+  <div class="cursor"></div> <!-- The custom cursor element -->
+  <div class="container">
+    <form action="/submit" method="post">
+      <% questions.forEach((question, index) => { %>
+        <div class="question">
+          <%= index + 1 %>. <%= question.question %>
+        </div>
+        <div class="options">
+          <% const options = [question.correct_answer, ...question.incorrect_answers]; %>
+          <% options.sort(() => Math.random() - 0.5).forEach((option) => { %>
+            <div class="option">
+              <label>
+                <input type="radio" name="question-<%= index %>" value="<%= option %>">
+                <%= option %>
+              </label>
+            </div>
+          <% }); %>
+        </div>
+      <% }); %>
+      <button class="submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+
+    // Move the cursor to the mouse position
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.top = `${e.clientY}px`;
+      cursor.style.left = `${e.clientX}px`;
+    });
+
+    // Add the grow animation when the mouse is moved
+    document.addEventListener('mousemove', () => {
+      cursor.classList.add('grow');
+    });
+
+    // Add the shrink animation when the mouse is clicked
+    document.addEventListener('mousedown', () => {
+      cursor.classList.add('shrink');
+    });
+
+    // Remove the animations when they finish
+    cursor.addEventListener('animationend', () => {
+      cursor.classList.remove('grow', 'shrink');
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result</title>
+  <style>
+    body {
+      font-family: 'Lobster', cursive;
+      background-color: lightblue;
+      cursor: none; /* Hide the default cursor */
+    }
+
+    /* Custom cursor styles */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background-color: orange;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Classes for triggering the animations */
+    .grow {
+      animation: cursor-grow 0.3s forwards;
+    }
+
+    .shrink {
+      animation: cursor-shrink 0.3s forwards;
+    }
+
+    /* Keyframes for the cursor animations */
+    @keyframes cursor-grow {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+    }
+
+    @keyframes cursor-shrink {
+      0% {
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .score {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .high-scores {
+      margin-top: 20px;
+    }
+
+    .high-scores table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    .high-scores th,
+    .high-scores td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .high-scores th {
+      background-color: #f0f0f0;
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lobster">
+</head>
+
+<body>
+  <div class="cursor"></div> <!-- The custom cursor element -->
+  <div class="container">
+    <div class="score">
+      Your score: <%= userScore %>
+    </div>
+    <div class="high-scores">
+      <table>
+        <tr>
+          <th>Your Record</th>
+          <th></th>
+        </tr>
+        
+        <tr>
+          <td><%= userRecord.username %></td>
+          <td><%= userRecord.score %></td>
+        </tr>
+        <tr>
+          <th>High Scores</th>
+          <th></th>
+        </tr>
+        <% highScores.forEach((highScore) => { %>
+          <tr>
+            <td><%= highScore.username %></td>
+            <td><%= highScore.score %></td>
+          </tr>
+        <% }); %>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+
+    // Move the cursor to the mouse position
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.top = `${e.clientY}px`;
+      cursor.style.left = `${e.clientX}px`;
+    });
+
+    // Add the grow animation when the mouse is moved
+    document.addEventListener('mousemove', () => {
+      cursor.classList.add('grow');
+    });
+
+    // Add the shrink animation when the mouse is clicked
+    document.addEventListener('mousedown', () => {
+      cursor.classList.add('shrink');
+    });
+
+    // Remove the animations when they finish
+    cursor.addEventListener('animationend', () => {
+      cursor.classList.remove('grow', 'shrink');
+    });
+  </script>
+</body>
+
+</html>
